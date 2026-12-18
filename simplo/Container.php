@@ -12,6 +12,11 @@ class Container
         $this->bindings[$key] = $resolver;
     }
 
+    public function has($key): bool
+    {
+        return isset($this->bindings[$key]);
+    }
+
     public function get($key)
     {
         if (!isset($this->bindings[$key])) {

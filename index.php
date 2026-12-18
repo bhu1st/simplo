@@ -2,17 +2,14 @@
 
 // Setup Application Environment
 
-if (file_exists("localhost")) 
-{
+if (file_exists("localhost")) {
     define('ENVIRONMENT', "development");
     define('HOST', 'http://localhost/');
     define('HOSTDIR', 'simplo');
     define('URLROOT', HOST . HOSTDIR);
     ini_set('display_errors', '1');
     error_reporting(E_ALL);
-} 
-else 
-{
+} else {
     define('ENVIRONMENT', "production");
     define('HOST', 'https://www.example.com/');
     define('HOSTDIR', '');
@@ -57,13 +54,13 @@ $loader->register();
 
 /*
  * ------------------------------------------------------
- *  MANUAL HELPER FILE LOADING
+ *  LOAD THE HELPERS AND LIBRARIES
  * ------------------------------------------------------
  */
 require_once ROOT_PATH . '/helpers/common.php';
 require_once ROOT_PATH . '/helpers/form.php';
 require_once ROOT_PATH . '/helpers/url.php';
-
+require_once ROOT_PATH . '/libraries/nepali_calendar.php';
 
 /*
  * ------------------------------------------------------

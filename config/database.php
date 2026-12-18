@@ -2,7 +2,7 @@
 return [
     'driver' => 'mysql',
     'host' => 'localhost',
-    'database' => 'bhugniter',
+    'database' => 'simplo',
     'username' => 'root',
     'password' => '',
     'charset' => 'utf8',

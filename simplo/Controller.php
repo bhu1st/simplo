@@ -11,7 +11,7 @@ class Controller
     public function __construct(Container $container)
     {
         $this->container = $container;
-        $this->db = $container->get('db'); // Convenience access to db
+        $this->db = $container->has('db') ? $container->get('db') : null; // Convenience access to db
     }
 
      protected function view(string $view, array $data = [])
@@ -40,7 +40,18 @@ class Controller
             throw new \Exception("View file not found in theme or default views: {$_view_path}");
         }
 
+        $dbWarning = $this->container->has('db.warning') ? $this->container->get('db.warning') : null;
+        if ($dbWarning && !isset($data['db_warning'])) {
+            $data['db_warning'] = $dbWarning;
+        }
+
         extract($data);
         require $_view_path;
+
+        if ($dbWarning) {
+            echo '<div style="margin:15px;padding:12px 16px;background:#fff3cd;color:#856404;border:1px solid #ffeeba;border-radius:4px;font-family:sans-serif;font-size:14px;">'
+                . '<strong>Database Warning:</strong> ' . htmlspecialchars($dbWarning, ENT_QUOTES, 'UTF-8')
+                . '</div>';
+        }
     }
 }
