@@ -105,11 +105,16 @@ function sanitize($data)
         return $data;
     }
 }
+
 /*
  * This function generates a URL-friendly slug for organizations.
  */
-function slug($text)
+function slugify($text, $unique = false)
 {
     $text = strtolower($text);
-    return trim(preg_replace('/[^a-z0-9]+/', '-', $text), '-') . '-' . base_convert((int) (microtime(true) * 1000), 10, 36); //current time in milliseconds converted to short alphanumeric strings
+    $slug = trim(preg_replace('/[^a-z0-9]+/', '-', $text), '-');
+    if ($unique) {
+        $slug .= '-' . base_convert((int) (microtime(true) * 1000), 10, 36); //current time in milliseconds converted to short alphanumeric strings
+    }
+    return $slug;
 }
